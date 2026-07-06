@@ -107,8 +107,7 @@ class PembayaranForm extends Component
                     'durasi_bulan' => $booking['months'],
                     'total_harga' => $booking['total_harga'],
                     'biaya_layanan' => $booking['service_fee'],
-                    'status_sewa' => 'aktif',
-                    'disetujui_pada' => now(),
+                    'status_sewa' => 'pending',
                 ]);
 
                 $sewa->generateKodeBooking();
