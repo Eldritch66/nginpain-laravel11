@@ -1,10 +1,10 @@
 @extends('layouts.account')
 
-@section('title', 'Sewa Saya — Nginapin')
+@section('title', 'Sewaku — Nginapin')
 
 @section('content')
 <div class="flex items-center justify-between mb-7">
-    <h2 class="font-semibold text-2xl text-stone-900">Sewa Saya</h2>
+    <h2 class="font-semibold text-2xl text-stone-900">Sewaku</h2>
 </div>
 
 @if ($sewaList->isEmpty())

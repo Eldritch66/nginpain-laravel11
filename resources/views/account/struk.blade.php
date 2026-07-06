@@ -163,7 +163,7 @@
                         </button>
                     </form>
                     <a href="/account/sewa" class="block w-full text-center rounded-xl border border-stone-300 px-6 py-3 text-sm font-semibold text-stone-700 hover:bg-stone-50 transition">
-                        Kembali ke Sewa Saya
+                        Kembali ke Sewaku
                     </a>
                 </div>
             @elseif ($pay && ($pay->status === 'ditolak' || $pay->status === 'kadaluarsa'))
@@ -175,11 +175,11 @@
                     </div>
                 </div>
                 <a wire:navigate href="/account/sewa" class="block w-full text-center rounded-xl bg-orange-600 px-6 py-3 text-sm font-semibold text-white hover:bg-orange-700 transition">
-                    Lihat Sewa Saya
+                    Lihat Sewaku
                 </a>
             @else
                 <a wire:navigate href="/account/sewa" class="block w-full text-center rounded-xl bg-orange-600 px-6 py-3 text-sm font-semibold text-white hover:bg-orange-700 transition">
-                    Lihat Sewa Saya
+                    Lihat Sewaku
                 </a>
             @endif
         </div>
