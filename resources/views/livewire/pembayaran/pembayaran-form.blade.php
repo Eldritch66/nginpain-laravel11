@@ -46,6 +46,11 @@
                 <span wire:loading.remove>Bayar via Midtrans</span>
                 <span wire:loading>Memproses…</span>
             </button>
+
+            <button type="button" wire:click="simulasiBayar" wire:loading.attr="disabled" class="w-full rounded-2xl bg-green-600 py-3 text-white font-semibold hover:opacity-90 transition disabled:opacity-50 mt-3">
+                <span wire:loading.remove>Bayar Langsung (Simulasi)</span>
+                <span wire:loading>Memproses…</span>
+            </button>
         @endif
     </div>
 </div>

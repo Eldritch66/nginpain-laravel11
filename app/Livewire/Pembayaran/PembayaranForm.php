@@ -2,9 +2,12 @@
 
 namespace App\Livewire\Pembayaran;
 
+use App\Models\Pembayaran;
+use App\Models\Sewa;
 use App\Services\MidtransService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
@@ -81,6 +84,51 @@ class PembayaranForm extends Component
             return $this->redirect('https://app.sandbox.midtrans.com/snap/v4/redirection/'.$token);
         } catch (\Throwable $e) {
             session()->flash('error', 'Gagal terhubung ke Midtrans: '.$e->getMessage());
+        }
+    }
+
+    public function simulasiBayar()
+    {
+        $booking = $this->booking;
+
+        if (! $booking) {
+            session()->flash('error', 'Sesi booking tidak ditemukan.');
+
+            return;
+        }
+
+        try {
+            $sewa = DB::transaction(function () use ($booking) {
+                $sewa = Sewa::create([
+                    'penyewa_id' => Auth::id(),
+                    'properti_id' => $booking['properti_id'],
+                    'tanggal_mulai' => $booking['start_date'],
+                    'tanggal_selesai' => $booking['end_date'],
+                    'durasi_bulan' => $booking['months'],
+                    'total_harga' => $booking['total_harga'],
+                    'biaya_layanan' => $booking['service_fee'],
+                    'status_sewa' => 'aktif',
+                    'disetujui_pada' => now(),
+                ]);
+
+                $sewa->generateKodeBooking();
+
+                Pembayaran::create([
+                    'sewa_id' => $sewa->id,
+                    'jumlah' => $booking['grand_total'],
+                    'metode' => 'Simulasi',
+                    'status' => 'lunas',
+                    'dibayar_pada' => now(),
+                ]);
+
+                return $sewa;
+            });
+
+            session()->forget('booking');
+
+            return $this->redirect('/account/struk/'.$sewa->id);
+        } catch (\Throwable $e) {
+            session()->flash('error', 'Gagal memproses pembayaran: '.$e->getMessage());
         }
     }
 

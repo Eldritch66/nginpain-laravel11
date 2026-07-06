@@ -18,14 +18,7 @@ class UserSeeder extends Seeder
         ]);
 
         User::create([
-            'name' => 'Budi Pemilik',
-            'email' => 'pemilik@test.com',
-            'password' => Hash::make('password'),
-            'role' => 'pemilik',
-        ]);
-
-        User::create([
-            'name' => 'Ani Penyewa',
+            'name' => 'Wowo Penyewa',
             'email' => 'penyewa@test.com',
             'password' => Hash::make('password'),
             'role' => 'penyewa',
