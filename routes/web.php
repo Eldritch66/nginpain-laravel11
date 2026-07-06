@@ -14,6 +14,7 @@ use App\Models\TiketBantuan;
 use App\Models\Unit;
 use App\Models\User;
 use App\Services\MidtransService;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -482,6 +483,16 @@ Route::middleware('auth')->group(function () {
 
         return view('account.struk', ['sewa' => $sewa]);
     })->name('account.struk');
+
+    Route::get('/account/struk/{sewaId}/pdf', function ($sewaId) {
+        $sewa = Sewa::with(['properti.foto', 'penyewa', 'properti.pemilik', 'pembayaran'])
+            ->where('penyewa_id', Auth::id())
+            ->findOrFail($sewaId);
+
+        $pdf = Pdf::loadView('account.struk-pdf', ['sewa' => $sewa]);
+
+        return $pdf->stream('struk-'.$sewa->kode_booking.'.pdf');
+    })->name('account.struk.pdf');
 
     Route::get('/account/profile', function () {
         return view('account.profile', ['user' => Auth::user()]);
